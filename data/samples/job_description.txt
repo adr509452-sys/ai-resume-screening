@@ -1,0 +1,11 @@
+Job Title: Python Developer
+
+We are looking for a skilled Python Developer.
+
+Requirements:
+- Strong knowledge of Python programming.
+- Experience with Django and Flask.
+- Knowledge of SQL databases.
+- Understanding of Machine Learning.
+- Experience with Git and Linux.
+- Good problem solving and communication skills.
