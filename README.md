@@ -49,7 +49,7 @@ These components are combined using configurable weights to calculate an experim
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ai-resume-screening.git
+git clone https://github.com/adr509452-sys/ai-resume-screening.git
 cd ai-resume-screening
 ```
 
