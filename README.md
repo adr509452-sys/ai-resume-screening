@@ -76,7 +76,7 @@ source .venv/bin/activate
 ### 3. Install Dependencies
 
 ```bash
-pip install streamlit pymupdf python-docx sentence-transformers scikit-learn pytesseract pillow openpyxl reportlab pytest
+pip install -r requirements.txt
 ```
 
 For OCR support on Debian-based Linux systems:
@@ -112,11 +112,13 @@ python -m compileall -q src app.py tests
 ```
 
 ## Project Structure
-
-```text
 ai-resume-screening/
 │
-├── app.py
+├── app/
+│   ├── assets/
+│   ├── components/
+│   └── pages/
+│
 ├── src/
 │   ├── embeddings/
 │   ├── extraction/
@@ -134,9 +136,10 @@ ai-resume-screening/
 ├── docs/
 ├── logs/
 ├── scripts/
+├── app.py
+├── requirements.txt
 ├── .gitignore
 └── README.md
-```
 
 ## Important Limitations and Responsible Use
 
@@ -149,7 +152,7 @@ ai-resume-screening/
 
 ## Project Status
 
-Core application features implemented. Unit testing and final improvements are in progress.
+Core application features implemented and tested. The application is available for local use and portfolio demonstration.
 
 ## Future Improvements
 
@@ -161,4 +164,4 @@ Core application features implemented. Unit testing and final improvements are i
 
 ## License
 
-This project is currently under development. A license may be added before public release.
+No license has been added yet. All rights reserved unless otherwise stated.
