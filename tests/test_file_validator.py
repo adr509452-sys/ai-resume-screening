@@ -1,12 +1,17 @@
 
 import pytest
+from docx import Document
 
 from src.utils.file_validator import validate_resume_file, MAX_FILE_SIZE
 
 
 def test_valid_pdf_file(tmp_path):
     file = tmp_path / "resume.pdf"
-    file.write_bytes(b"%PDF-1.4 sample")
+    file.write_bytes(
+        b"%PDF-1.4\n"
+        b"1 0 obj\n<< /Type /Catalog >>\nendobj\n"
+        b"%%EOF"
+    )
 
     result = validate_resume_file(file)
 
@@ -15,7 +20,10 @@ def test_valid_pdf_file(tmp_path):
 
 def test_valid_docx_file(tmp_path):
     file = tmp_path / "resume.docx"
-    file.write_bytes(b"sample docx data")
+
+    document = Document()
+    document.add_paragraph("Sample resume")
+    document.save(file)
 
     result = validate_resume_file(file)
 
@@ -55,3 +63,21 @@ def test_oversized_file(tmp_path):
     result = validate_resume_file(file)
 
     assert result == (False, "File size exceeds 5 MB.")
+
+
+def test_invalid_pdf_signature(tmp_path):
+    file = tmp_path / "fake.pdf"
+    file.write_bytes(b"This is not a real PDF file.")
+
+    result = validate_resume_file(file)
+
+    assert result == (False, "Invalid PDF file format.")
+
+
+def test_invalid_docx_structure(tmp_path):
+    file = tmp_path / "fake.docx"
+    file.write_text("This is not a DOCX file.")
+
+    result = validate_resume_file(file)
+
+    assert result == (False, "Invalid DOCX file format.")
