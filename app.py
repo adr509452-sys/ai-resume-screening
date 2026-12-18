@@ -1,4 +1,3 @@
-
 """AI Resume Screening System - Streamlit Dashboard."""
 
 import streamlit as st
@@ -128,8 +127,8 @@ if st.button("🔍 Analyze Resumes", type="primary"):
                     delete=False
                 ) as temp_file:
 
-                    temp_file.write(uploaded_file.getvalue())
                     temp_path = Path(temp_file.name)
+                    temp_file.write(uploaded_file.getvalue())
 
                 # Extract resume information
                 resume = process_resume(temp_path)
@@ -159,13 +158,18 @@ if st.button("🔍 Analyze Resumes", type="primary"):
                 )
 
             finally:
+                if temp_path is not None:
+                    try:
+                        temp_path.unlink(missing_ok=True)
+                    except OSError as cleanup_error:
+                        errors.append(
+                            f"{uploaded_file.name}: "
+                            f"Temporary file cleanup failed: {cleanup_error}"
+                        )
 
-                if temp_path and temp_path.exists():
-                    temp_path.unlink()
-
-            progress.progress(
-                (index + 1) / len(uploaded_files)
-            )
+                progress.progress(
+                    (index + 1) / len(uploaded_files)
+                )
 
         # Display processing errors
         if errors:
