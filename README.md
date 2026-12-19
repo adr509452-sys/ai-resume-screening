@@ -186,3 +186,13 @@ The current automated test suite passes all 24 tests.
 ## License
 
 No open-source license has been added to this repository. All rights are reserved by the project owner unless otherwise stated.
+## Screenshots
+
+### Main Dashboard
+![Main Dashboard](docs/screenshots/dashboard.png)
+
+### Screening Results
+![Screening Results](docs/screenshots/screening-results.png)
+
+### Candidate Details
+![Candidate Details](docs/screenshots/candidate-details.png)
