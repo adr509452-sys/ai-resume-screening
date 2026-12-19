@@ -4,7 +4,9 @@ An AI-assisted resume screening and candidate ranking application built with Pyt
 
 ## Overview
 
-The AI Resume Screening System helps users organize and analyze multiple resumes efficiently. It extracts information from PDF and DOCX files, identifies relevant skills, compares resume content with job requirements, and provides an experimental matching indicator to support human review.
+The AI Resume Screening System helps users organize and analyze multiple resumes efficiently.
+
+It extracts information from PDF and DOCX files, identifies relevant skills, compares resume content with job requirements, and provides an experimental matching indicator to support human review.
 
 ## Features
 
@@ -12,6 +14,7 @@ The AI Resume Screening System helps users organize and analyze multiple resumes
 - Extract text from PDF and DOCX files.
 - OCR support for scanned PDF pages.
 - Validate file formats and file sizes.
+- Apply extraction resource limits for safer document processing.
 - Extract technical and professional skills.
 - Analyze job descriptions and required skills.
 - Calculate semantic similarity using Sentence-BERT.
@@ -24,7 +27,7 @@ The AI Resume Screening System helps users organize and analyze multiple resumes
 
 ## Technology Stack
 
-- **Language:** Python
+- **Programming Language:** Python
 - **Frontend:** Streamlit
 - **NLP / Embeddings:** Sentence-Transformers (Sentence-BERT)
 - **Machine Learning:** Scikit-learn
@@ -42,7 +45,9 @@ The system evaluates resumes using two main components:
 1. **Semantic Similarity:** Measures how closely the resume content relates to the job description using Sentence-BERT.
 2. **Skill Coverage:** Measures how many required skills are found in the resume.
 
-These components are combined using configurable weights to calculate an experimental matching indicator. Candidates are then ranked and can be shortlisted using a selected threshold.
+These components are combined using configurable weights to calculate an experimental matching indicator.
+
+Candidates are then ranked according to their matching results and can be shortlisted using a configurable threshold.
 
 ## Installation
 
@@ -59,7 +64,7 @@ cd ai-resume-screening
 python -m venv .venv
 ```
 
-Activate it:
+Activate the virtual environment:
 
 **Linux / Kali Linux:**
 
@@ -69,7 +74,7 @@ source .venv/bin/activate
 
 **Windows:**
 
-```bash
+```powershell
 .venv\Scripts\activate
 ```
 
@@ -91,7 +96,7 @@ sudo apt install tesseract-ocr
 streamlit run app.py
 ```
 
-Open the local URL displayed in your terminal, usually:
+Open the local URL displayed in your terminal. The default address is:
 
 ```text
 http://localhost:8501
@@ -99,7 +104,7 @@ http://localhost:8501
 
 ## Run Tests
 
-Run the unit test suite:
+Run the automated test suite:
 
 ```bash
 python -m pytest -v
@@ -111,7 +116,11 @@ Check Python syntax:
 python -m compileall -q src app.py tests
 ```
 
+The current automated test suite contains 24 tests covering candidate ranking, file validation, resume extraction, semantic matching, shortlisting, and skill matching.
+
 ## Project Structure
+
+```text
 ai-resume-screening/
 │
 ├── app/
@@ -128,40 +137,52 @@ ai-resume-screening/
 │   ├── preprocessing/
 │   ├── ranking/
 │   ├── reports/
-│   └── utils/
+│   ├── utils/
+│   └── data/
 │
 ├── tests/
 ├── config/
 ├── data/
+│   ├── uploads/
+│   ├── exports/
+│   └── samples/
+│
 ├── docs/
 ├── logs/
 ├── scripts/
+├── .streamlit/
+│
 ├── app.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+```
 
 ## Important Limitations and Responsible Use
 
 - The matching indicator is experimental and is not a validated prediction of job performance or hiring success.
 - Skill extraction currently relies on a predefined skill dictionary and matching rules.
 - OCR results may contain errors depending on document quality.
+- Semantic similarity does not guarantee that a candidate possesses the required skills.
 - The system is designed to support human decision-making, not replace it.
 - Protected characteristics and their proxies should not be used for candidate scoring.
 - All candidate evaluations and hiring decisions should be reviewed by a qualified human.
 
 ## Project Status
 
-Core application features implemented and tested. The application is available for local use and portfolio demonstration.
+Core application features have been implemented and tested. The application is available for local use and portfolio demonstration.
+
+The current automated test suite passes all 24 tests.
 
 ## Future Improvements
 
 - Improve skill extraction and NLP capabilities.
 - Add more comprehensive resume analysis.
 - Improve OCR accuracy and document handling.
-- Expand automated testing.
+- Expand automated test coverage.
 - Improve dashboard usability and reporting.
+- Add more advanced explainability features.
 
 ## License
 
-No license has been added yet. All rights reserved unless otherwise stated.
+No open-source license has been added to this repository. All rights are reserved by the project owner unless otherwise stated.
